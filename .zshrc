@@ -105,8 +105,6 @@ bindkey '^K' autosuggest-accept
 # You may need to manually set your language environment
 export LANG=en_UK.UTF-8
 
-# NeoVim is the best
-
 # Compilation flags
 # export ARCHFLAGS="-arch x86_64"
 
@@ -123,16 +121,25 @@ export LANG=en_UK.UTF-8
 fpath+=~/.zfunc
 autoload -Uz compinit && compinit
 
-# If nvim exists, alias vim to nvim
-if which nvim &> /dev/null;
-then
-    export EDITOR='nvim';
-	alias vim=nvim;
-else
-    export EDITOR='vim';
-fi
-
 # Additional settings specific to each machine
 if [ -e "$HOME/.zshrc_additional" ]; then
 	source "$HOME/.zshrc_additional"
 fi
+
+# If nvim exists, alias vim to nvim
+export PATH="$PATH:$HOME/.local/bin"
+if command -v nvim &>/dev/null; then
+  alias vim='nvim'
+  export EDITOR='nvim'
+else
+  export EDITOR='vim'
+fi
+
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
+[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+
+[ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
+
+# Generated for envman. Do not edit.
+[ -s "$HOME/.config/envman/load.sh" ] && source "$HOME/.config/envman/load.sh"
