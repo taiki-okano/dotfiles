@@ -103,10 +103,9 @@ bindkey '^K' autosuggest-accept
 # export MANPATH="/usr/local/man:$MANPATH"
 
 # You may need to manually set your language environment
-# export LANG=en_UK.UTF-8
+export LANG=en_UK.UTF-8
 
-# Vim is the best
-export EDITOR='vim'
+# NeoVim is the best
 
 # Compilation flags
 # export ARCHFLAGS="-arch x86_64"
@@ -124,22 +123,16 @@ export EDITOR='vim'
 fpath+=~/.zfunc
 autoload -Uz compinit && compinit
 
+# If nvim exists, alias vim to nvim
+if which nvim &> /dev/null;
+then
+    export EDITOR='nvim';
+	alias vim=nvim;
+else
+    export EDITOR='vim';
+fi
+
 # Additional settings specific to each machine
 if [ -e "$HOME/.zshrc_additional" ]; then
 	source "$HOME/.zshrc_additional"
 fi
-
-
-# Created by `pipx` on 2025-08-11 05:44:00
-export PATH="$PATH:/Users/taiki/.local/bin"
-export PATH="/opt/homebrew/opt/llvm/bin:$PATH"
-
-# If nvim exists, alias vim to nvim
-if which nvim &> /dev/null;
-then
-	alias vim=nvim;
-fi
-
-export NVM_DIR="$HOME/.nvm"
-[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
-[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
